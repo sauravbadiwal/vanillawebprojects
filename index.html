@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="description" content="A collection of interactive projects built with vanilla JavaScript." />
+    <title>Vanilla JavaScript Projects</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: dark; }
+      body { font-family: 'DM Sans', sans-serif; }
+      h1, h2, .project-number { font-family: 'Space Grotesk', sans-serif; }
+      .ambient { background: radial-gradient(ellipse at 12% 0%, rgba(99,102,241,.18), transparent 38%), radial-gradient(ellipse at 90% 8%, rgba(20,184,166,.12), transparent 32%); }
+      .project-card { transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+      .project-card:hover { transform: translateY(-4px); border-color: rgba(129,140,248,.55); background: rgba(30,41,59,.8); }
+      .project-card:focus-within { outline: 2px solid #818cf8; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    </style>
+  </head>
+  <body class="ambient min-h-screen bg-[#0b1020] text-slate-100 antialiased">
+    <header class="mx-auto max-w-7xl px-5 pb-12 pt-8 sm:px-8 lg:px-10 lg:pb-16 lg:pt-12">
+      <nav class="mb-16 flex items-center justify-between sm:mb-20" aria-label="Main navigation">
+        <a href="./index.html" class="flex items-center gap-3 text-sm font-semibold tracking-wide text-white" aria-label="Vanilla Projects home">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-400/25" aria-hidden="true">&lt;/&gt;</span>
+          <span>VANILLA<span class="text-indigo-300">LAB</span></span>
+        </a>
+        <span class="hidden rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-xs font-medium text-slate-400 sm:inline-flex">A collection of JavaScript experiments</span>
+      </nav>
+
+      <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-teal-300/20 bg-teal-300/[.07] px-3 py-1.5 text-xs font-semibold uppercase tracking-[.16em] text-teal-200">
+            <span class="h-1.5 w-1.5 rounded-full bg-teal-300"></span> Learn by building
+          </p>
+          <h1 class="text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-6xl">Small projects.<br /><span class="bg-gradient-to-r from-indigo-300 via-violet-300 to-teal-200 bg-clip-text text-transparent">Big ideas.</span></h1>
+          <p class="mt-6 max-w-xl text-base leading-7 text-slate-400 sm:text-lg">Explore a hands-on collection of browser projects made with HTML, CSS, and vanilla JavaScript. Pick one and start playing.</p>
+        </div>
+        <div class="flex gap-3 lg:pb-1">
+          <div class="rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4">
+            <div id="project-count" class="text-2xl font-bold text-white">21</div>
+            <div class="mt-1 text-xs text-slate-400">projects</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/[.04] px-5 py-4">
+            <div class="text-2xl font-bold text-white">JS</div>
+            <div class="mt-1 text-xs text-slate-400">no frameworks</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-7xl px-5 pb-20 sm:px-8 lg:px-10">
+      <section aria-labelledby="projects-heading">
+        <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="projects-heading" class="text-xl font-semibold text-white">Project directory</h2>
+            <p class="mt-1 text-sm text-slate-400">Choose a project to open its demo.</p>
+          </div>
+          <label class="relative block w-full sm:max-w-xs">
+            <span class="sr-only">Search projects</span>
+            <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="project-search" type="search" placeholder="Search projects..." class="w-full rounded-xl border border-white/10 bg-slate-900/70 py-3 pl-10 pr-4 text-sm text-white placeholder:text-slate-500 outline-none transition focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-400/20" />
+          </label>
+        </div>
+
+        <div id="project-grid" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./form-validator/index.html" data-project="form validator forms validation"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-400/10 text-sm font-bold text-indigo-300">01</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Form Validator</span><span class="mt-1 block text-xs text-slate-500">Forms · Validation</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./movie-seat-booking/index.html" data-project="movie seat booking cinema seats"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-fuchsia-400/10 text-sm font-bold text-fuchsia-300">02</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Movie Seat Booking</span><span class="mt-1 block text-xs text-slate-500">Cinema · Booking</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./custom-video-player/index.html" data-project="custom video player media"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-400/10 text-sm font-bold text-rose-300">03</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Custom Video Player</span><span class="mt-1 block text-xs text-slate-500">Media · Controls</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./exchange-rate/index.html" data-project="exchange rate calculator currency"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-400/10 text-sm font-bold text-teal-300">04</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Exchange Rate Calculator</span><span class="mt-1 block text-xs text-slate-500">Currency · Calculator</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./dom-array-methods/index.html" data-project="dom array methods data"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-amber-400/10 text-sm font-bold text-amber-300">05</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">DOM Array Methods</span><span class="mt-1 block text-xs text-slate-500">DOM · Arrays</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./modal-menu-slider/index.html" data-project="menu slider modal navigation"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-400/10 text-sm font-bold text-sky-300">06</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Menu Slider &amp; Modal</span><span class="mt-1 block text-xs text-slate-500">Navigation · UI</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./hangman/index.html" data-project="hangman game word puzzle"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-400/10 text-sm font-bold text-orange-300">07</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Hangman Game</span><span class="mt-1 block text-xs text-slate-500">Game · Words</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./meal-finder/index.html" data-project="meal finder food recipe search"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-lime-400/10 text-sm font-bold text-lime-300">08</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Meal Finder</span><span class="mt-1 block text-xs text-slate-500">Food · Search</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./expense-tracker/index.html" data-project="expense tracker finance money"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-emerald-400/10 text-sm font-bold text-emerald-300">09</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Expense Tracker</span><span class="mt-1 block text-xs text-slate-500">Finance · Tracking</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./music-player/index.html" data-project="music player audio"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-pink-400/10 text-sm font-bold text-pink-300">10</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Music Player</span><span class="mt-1 block text-xs text-slate-500">Audio · Player</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./infinite_scroll_blog/index.html" data-project="infinite scrolling blog feed"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cyan-400/10 text-sm font-bold text-cyan-300">11</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Infinite Scrolling</span><span class="mt-1 block text-xs text-slate-500">Blog · Scrolling</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./typing-game/index.html" data-project="typing game speed words"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-violet-400/10 text-sm font-bold text-violet-300">12</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Typing Game</span><span class="mt-1 block text-xs text-slate-500">Game · Typing</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./speech-text-reader/index.html" data-project="speech text reader voice synthesis"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-400/10 text-sm font-bold text-blue-300">13</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Speech Text Reader</span><span class="mt-1 block text-xs text-slate-500">Speech · Accessibility</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./memory-cards/index.html" data-project="memory cards flashcards learning"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-purple-400/10 text-sm font-bold text-purple-300">14</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Memory Cards</span><span class="mt-1 block text-xs text-slate-500">Learning · Cards</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./lyrics-search/index.html" data-project="lyrics search music songs"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red-400/10 text-sm font-bold text-red-300">15</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Lyrics Search</span><span class="mt-1 block text-xs text-slate-500">Music · Search</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./relaxer-app/index.html" data-project="relaxer app breathing meditation"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-green-400/10 text-sm font-bold text-green-300">16</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Relaxer App</span><span class="mt-1 block text-xs text-slate-500">Wellness · Breathing</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./breakout-game/index.html" data-project="breakout game arcade"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-yellow-400/10 text-sm font-bold text-yellow-300">17</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Breakout Game</span><span class="mt-1 block text-xs text-slate-500">Game · Arcade</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./new-year-countdown/index.html" data-project="new year countdown timer"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-indigo-400/10 text-sm font-bold text-indigo-300">18</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">New Year Countdown</span><span class="mt-1 block text-xs text-slate-500">Countdown · Timer</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./speak-number-guess/index.html" data-project="speak number guessing game voice"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-rose-400/10 text-sm font-bold text-rose-300">19</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Speak Number Guessing Game</span><span class="mt-1 block text-xs text-slate-500">Game · Speech</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./product-filtering/index.html" data-project="product filtering shop ecommerce"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-teal-400/10 text-sm font-bold text-teal-300">20</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Product Filtering UI</span><span class="mt-1 block text-xs text-slate-500">Shopping · Filtering</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+          <a class="project-card group flex min-h-28 items-center gap-4 rounded-2xl border border-white/[.08] bg-slate-900/45 p-5" href="./sortable-list/index.html" data-project="sortable list drag drop ranking"><span class="project-number grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-400/10 text-sm font-bold text-orange-300">21</span><span class="min-w-0 flex-1"><span class="block font-semibold text-slate-100">Sortable List</span><span class="mt-1 block text-xs text-slate-500">Drag &amp; Drop · Sorting</span></span><span class="text-slate-600 transition group-hover:translate-x-1 group-hover:text-indigo-300" aria-hidden="true">↗</span></a>
+        </div>
+        <p id="no-results" class="hidden rounded-2xl border border-white/10 bg-white/[.03] p-8 text-center text-sm text-slate-400">No projects match your search. Try another keyword.</p>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/[.07]">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+        <span>Built with curiosity and vanilla JavaScript.</span><span>Explore · Learn · Create</span>
+      </div>
+    </footer>
+    <script>
+      const searchInput = document.getElementById('project-search');
+      const cards = [...document.querySelectorAll('.project-card')];
+      const noResults = document.getElementById('no-results');
+      const projectCount = document.getElementById('project-count');
+      searchInput.addEventListener('input', () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        cards.forEach((card) => {
+          const matches = `${card.dataset.project} ${card.textContent}`.toLowerCase().includes(query);
+          card.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+        noResults.classList.toggle('hidden', visibleCount > 0);
+        projectCount.textContent = visibleCount;
+      });
+    </script>
+  </body>
+</html>
